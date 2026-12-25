@@ -44,12 +44,8 @@ processResources {
 
     from 'license.txt'
 
-    from(sourceSets.main.resources.srcDirs) {
-        include 'mcmod.info'
+    // Fill ${version} and ${mcversion} placeholders in mcmod.info only.
+    filesMatching('mcmod.info') {
         expand 'version': project.version, 'mcversion': '1.7.10'
-    }
-
-    from(sourceSets.main.resources.srcDirs) {
-        exclude 'mcmod.info'
     }
 }
