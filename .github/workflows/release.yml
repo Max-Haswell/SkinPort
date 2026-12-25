@@ -58,7 +58,8 @@ jobs:
         run: |
           JAR=$(ls build/libs/*.jar | grep -v -- '-sources\.jar$' | grep -v -- '-javadoc\.jar$' | grep -v -- '-dev\.jar$' | head -n 1)
           # Release file is named Skin.Port-<tag>.jar, for example Skin.Port-v1.jar
-          OUT="Skin.Port-${GITHUB_REF_NAME}.jar"
+          NAME="${GITHUB_REF_NAME//\//-}"  # branch names may contain "/"
+          OUT="Skin.Port-${NAME}.jar"
           cp "$JAR" "$OUT"
           echo "path=$OUT" >> "$GITHUB_OUTPUT"
           echo "Built: $OUT"
