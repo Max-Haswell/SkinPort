@@ -65,7 +65,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Release notes are taken from release-notes/<tag>.md when it exists.
+          if [ -f "release-notes/${GITHUB_REF_NAME}.md" ]; then
+            NOTES=(--notes-file "release-notes/${GITHUB_REF_NAME}.md")
+          else
+            NOTES=(--generate-notes)
+          fi
           gh release create "$GITHUB_REF_NAME" "${{ steps.jar.outputs.path }}" \
             --title "SkinPort $GITHUB_REF_NAME" \
-            --generate-notes \
+            "${NOTES[@]}" \
             --verify-tag

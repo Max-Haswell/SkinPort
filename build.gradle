@@ -58,13 +58,13 @@ jar {
 }
 
 processResources {
-    inputs.property 'version', project.version
-    inputs.property 'mcversion', '1.7.10'
-
     from 'license.txt'
 
-    // Fill ${version} and ${mcversion} placeholders in mcmod.info only.
-    filesMatching('mcmod.info') {
-        expand 'version': project.version, 'mcversion': '1.7.10'
+    // mcmod.info carries the version literally; make sure it matches the Gradle version.
+    doLast {
+        def info = file("$destinationDir/mcmod.info").text
+        if (!info.contains("\"version\": \"${project.version}\"")) {
+            throw new GradleException("mcmod.info version does not match project.version (${project.version})")
+        }
     }
 }
