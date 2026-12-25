@@ -9,6 +9,7 @@ import java.util.WeakHashMap;
 import com.mojang.authlib.GameProfile;
 import cpw.mods.fml.client.FMLClientHandler;
 import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.common.FMLLog;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -21,8 +22,6 @@ import lain.mods.skinport.impl.forge.SkinPortModelHumanoidHead;
 import lain.mods.skinport.impl.forge.SkinPortRenderPlayer;
 import lain.mods.skinport.impl.forge.SpecialModel;
 import lain.mods.skinport.impl.forge.SpecialRenderer;
-import lain.mods.skinport.impl.forge.compat.SkinPortRenderPlayer_MPM;
-import lain.mods.skinport.impl.forge.compat.SkinPortRenderPlayer_RPA;
 import lain.mods.skins.api.SkinProviderAPI;
 import lain.mods.skins.api.interfaces.ISkin;
 import lain.mods.skins.impl.PlayerProfile;
@@ -179,20 +178,40 @@ public class ClientProxy extends CommonProxy
 
     public static void setupRenderers(RenderManager manager)
     {
-        if (Loader.isModLoaded("moreplayermodels")) // Compatibility with MorePlayerModels
+        Render main = createCompatRenderer("moreplayermodels", "SkinPortRenderPlayer_MPM", manager, false);
+        Render slim = createCompatRenderer("moreplayermodels", "SkinPortRenderPlayer_MPM", manager, true);
+        if (main == null || slim == null)
         {
-            renderers.put("default", new SkinPortRenderPlayer_MPM(manager, false));
-            renderers.put("slim", new SkinPortRenderPlayer_MPM(manager, true));
+            main = createCompatRenderer("RenderPlayerAPI", "SkinPortRenderPlayer_RPA", manager, false);
+            slim = createCompatRenderer("RenderPlayerAPI", "SkinPortRenderPlayer_RPA", manager, true);
         }
-        else if (Loader.isModLoaded("RenderPlayerAPI")) // Compatibility with RenderPlayerAPI
+        if (main == null || slim == null)
         {
-            renderers.put("default", new SkinPortRenderPlayer_RPA(manager, false));
-            renderers.put("slim", new SkinPortRenderPlayer_RPA(manager, true));
+            main = new SkinPortRenderPlayer(manager, false);
+            slim = new SkinPortRenderPlayer(manager, true);
         }
-        else
+        renderers.put("default", main);
+        renderers.put("slim", slim);
+    }
+
+    /**
+     * Creates a compatibility renderer for an optional mod. The compat classes are loaded by name so that
+     * this class does not need them at compile time; they are only present when the optional jars were
+     * available to the build (see build.gradle). Returns null when the mod is missing or the class cannot be used.
+     */
+    private static Render createCompatRenderer(String modId, String className, RenderManager manager, boolean smallArms)
+    {
+        if (!Loader.isModLoaded(modId))
+            return null;
+        try
         {
-            renderers.put("default", new SkinPortRenderPlayer(manager, false));
-            renderers.put("slim", new SkinPortRenderPlayer(manager, true));
+            Class<?> clazz = Class.forName("lain.mods.skinport.impl.forge.compat." + className);
+            return (Render) clazz.getConstructor(RenderManager.class, boolean.class).newInstance(manager, smallArms);
+        }
+        catch (Throwable t)
+        {
+            FMLLog.warning("SkinPort: compatibility renderer %s unavailable (%s), using default renderer", className, t);
+            return null;
         }
     }
 

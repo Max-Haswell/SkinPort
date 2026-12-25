@@ -24,6 +24,25 @@ minecraft {
     username = 'Developer'
 }
 
+// Optional compatibility with MorePlayerModels / CustomPlayerModels (noppes.mpm) and RenderPlayerAPI.
+// Put their jars in libs/ to build the compat renderers. Without them the compat sources are left out
+// and the mod uses its default renderer (ClientProxy loads the compat classes by name).
+def compatJars = fileTree(dir: 'libs', include: '*.jar')
+dependencies {
+    if (!compatJars.isEmpty()) {
+        compileOnly compatJars
+    }
+}
+sourceSets {
+    main {
+        java {
+            if (compatJars.isEmpty()) {
+                exclude 'lain/mods/skinport/impl/forge/compat/**'
+            }
+        }
+    }
+}
+
 repositories {
     maven {
         name = 'GTNH Maven'
