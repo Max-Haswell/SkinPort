@@ -9,6 +9,7 @@ import lain.mods.skins.api.interfaces.IPlayerProfile;
 import lain.mods.skins.api.interfaces.ISkin;
 import lain.mods.skins.api.interfaces.ISkinProvider;
 import lain.mods.skins.impl.Shared;
+import lain.mods.skins.impl.UrlSafety;
 import lain.mods.skins.impl.SkinData;
 
 public class UserManagedCapeProvider implements ISkinProvider
@@ -36,7 +37,7 @@ public class UserManagedCapeProvider implements ISkinProvider
             byte[] data = null;
             if (!Shared.isOfflinePlayer(profile.getPlayerID(), profile.getPlayerName()))
                 data = readFile(_dirU, "%s.png", profile.getPlayerID().toString().replaceAll("-", ""));
-            if (data == null && !Shared.isBlank(profile.getPlayerName()))
+            if (data == null && UrlSafety.isPlayerName(profile.getPlayerName()))
                 data = readFile(_dirN, "%s.png", profile.getPlayerName());
             if (data != null)
                 skin.put(data, "cape");

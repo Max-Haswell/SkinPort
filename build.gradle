@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'lain.mods.skinport'
-version = '1.7.10-v2'
+version = '1.7.10-v3'
 
 // The mod is compiled and run with Java 8, the only Java version Minecraft 1.7.10 / Forge run on.
 // Gradle itself runs on a newer JDK (see the build workflow).
@@ -67,4 +67,8 @@ processResources {
             throw new GradleException("mcmod.info version does not match project.version (${project.version})")
         }
     }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
 }

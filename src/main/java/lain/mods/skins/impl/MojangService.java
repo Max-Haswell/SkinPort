@@ -66,9 +66,12 @@ public class MojangService
         {
             if (Shared.isBlank(key)) // can't resolve this
                 return Optional.of(Shared.DUMMY);
-            return Optional.ofNullable(Shared.blockyCall(() -> {
-                return makeRequest(String.format("https://api.mojang.com/users/profiles/minecraft/%s", key)); // request it
-            }, null, null));
+            GameProfile profile = Shared.blockyCall(() -> {
+                return makeRequest(String.format("https://api.mojang.com/users/profiles/minecraft/%s", UrlSafety.encode(key))); // request it
+            }, null, null);
+            if (profile == null) // network error or unexpected HTTP status: throw so the failure is not cached
+                throw new IOException("Mojang profile lookup failed for " + key);
+            return Optional.of(profile);
         }
 
         private GameProfile makeRequest(String request) throws IOException

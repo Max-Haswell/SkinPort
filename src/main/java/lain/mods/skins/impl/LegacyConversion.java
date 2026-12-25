@@ -86,22 +86,22 @@ public class LegacyConversion
         return i;
     }
 
-    private void setAreaOpaque(int x, int y, int width, int height)
+    private void setAreaOpaque(int startX, int startY, int endX, int endY)
     {
-        for (int i = x; i < width; ++i)
+        for (int i = startX; i < endX; ++i)
         {
-            for (int j = y; j < height; ++j)
+            for (int j = startY; j < endY; ++j)
             {
                 imageData[i + j * imageWidth] |= -16777216;
             }
         }
     }
 
-    private void setAreaTransparent(int x, int y, int width, int height)
+    private void setAreaTransparent(int startX, int startY, int endX, int endY)
     {
-        for (int i = x; i < width; ++i)
+        for (int i = startX; i < endX; ++i)
         {
-            for (int j = y; j < height; ++j)
+            for (int j = startY; j < endY; ++j)
             {
                 int k = imageData[i + j * imageWidth];
 
@@ -112,9 +112,9 @@ public class LegacyConversion
             }
         }
 
-        for (int l = x; l < width; ++l)
+        for (int l = startX; l < endX; ++l)
         {
-            for (int i1 = y; i1 < height; ++i1)
+            for (int i1 = startY; i1 < endY; ++i1)
             {
                 imageData[l + i1 * imageWidth] &= 16777215;
             }

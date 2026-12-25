@@ -51,7 +51,7 @@ public class ClientProxy extends CommonProxy
     private static final Map<ByteBuffer, CustomSkinTexture> textures = new WeakHashMap<>();
     private static final SkinPortModelHumanoidHead modelHumanoidHead = new SkinPortModelHumanoidHead();
 
-    public static ResourceLocation bindTexture(GameProfile profile, ResourceLocation result)
+    public static ResourceLocation bindTexture(GameProfile profile)
     {
         if (profile != null)
         {
@@ -67,7 +67,7 @@ public class ClientProxy extends CommonProxy
         return new ResourceLocation("skinport", String.format("textures/generated/%s", UUID.randomUUID().toString()));
     }
 
-    public static ModelSkeletonHead getHumanoidHead(ResourceLocation location, ModelSkeletonHead result)
+    public static ModelSkeletonHead getHumanoidHead(ResourceLocation location)
     {
         ITextureObject texture = FMLClientHandler.instance().getClient().getTextureManager().getTexture(location);
         if (texture instanceof CustomSkinTexture)
@@ -75,7 +75,7 @@ public class ClientProxy extends CommonProxy
         return null;
     }
 
-    public static ResourceLocation getLocationCape(AbstractClientPlayer player, ResourceLocation result)
+    public static ResourceLocation getLocationCape(AbstractClientPlayer player)
     {
         ISkin skin = SkinProviderAPI.CAPE.getSkin(PlayerProfile.wrapGameProfile(player.getGameProfile()));
         if (skin != null && skin.isDataReady())
@@ -83,7 +83,7 @@ public class ClientProxy extends CommonProxy
         return null;
     }
 
-    public static ResourceLocation getLocationSkin(AbstractClientPlayer player, ResourceLocation result)
+    public static ResourceLocation getLocationSkin(AbstractClientPlayer player)
     {
         ISkin skin = SkinProviderAPI.SKIN.getSkin(PlayerProfile.wrapGameProfile(player.getGameProfile()));
         if (skin != null && skin.isDataReady())
@@ -128,7 +128,7 @@ public class ClientProxy extends CommonProxy
 
     public static String getSkinType(AbstractClientPlayer player)
     {
-        ResourceLocation location = getLocationSkin(player, null);
+        ResourceLocation location = getLocationSkin(player);
         if (location != null)
         {
             ISkin skin = SkinProviderAPI.SKIN.getSkin(PlayerProfile.wrapGameProfile(player.getGameProfile()));
@@ -138,12 +138,12 @@ public class ClientProxy extends CommonProxy
         return "default";
     }
 
-    public static boolean hasCape(AbstractClientPlayer player, boolean result)
+    public static boolean hasCape(AbstractClientPlayer player)
     {
         return player.getLocationCape() != null;
     }
 
-    public static boolean hasSkin(AbstractClientPlayer player, boolean result)
+    public static boolean hasSkin(AbstractClientPlayer player)
     {
         return player.getLocationSkin() != null;
     }

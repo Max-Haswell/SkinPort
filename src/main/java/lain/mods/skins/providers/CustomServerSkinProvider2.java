@@ -9,6 +9,7 @@ import lain.mods.skins.api.interfaces.IPlayerProfile;
 import lain.mods.skins.api.interfaces.ISkin;
 import lain.mods.skins.api.interfaces.ISkinProvider;
 import lain.mods.skins.impl.Shared;
+import lain.mods.skins.impl.UrlSafety;
 import lain.mods.skins.impl.SkinData;
 
 public class CustomServerSkinProvider2 implements ISkinProvider
@@ -48,8 +49,10 @@ public class CustomServerSkinProvider2 implements ISkinProvider
     {
         UUID id = profile.getPlayerID();
         String name = profile.getPlayerName();
+        if (id == null || name == null) // a complete URL needs both; the caller sees an unchanged host and skips the request
+            return host;
         boolean isOffline = Shared.isOfflinePlayer(id, name);
-        return host.replace(nameKey, name).replace(uuidKey, id.toString()).replace(autoKey, isOffline ? name : id.toString());
+        return host.replace(nameKey, UrlSafety.encode(name)).replace(uuidKey, id.toString()).replace(autoKey, UrlSafety.encode(isOffline ? name : id.toString()));
     }
 
     public CustomServerSkinProvider2 setHost(String host)

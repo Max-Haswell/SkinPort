@@ -101,6 +101,8 @@ public class SkinData implements ISkin
             @Override
             public int read(byte[] bytes, int off, int len) throws IOException
             {
+                if (len == 0)
+                    return 0;
                 if (!buf.hasRemaining())
                     return -1;
                 len = Math.min(len, buf.remaining());

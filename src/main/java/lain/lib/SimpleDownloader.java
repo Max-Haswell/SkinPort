@@ -1,6 +1,7 @@
 package lain.lib;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.Proxy;
 import java.net.URL;
 import java.net.URLConnection;
@@ -22,6 +23,26 @@ import java.util.function.Predicate;
 
 public final class SimpleDownloader
 {
+
+    /**
+     * Largest file a download may produce. Skins and capes are a few kilobytes; anything beyond this is refused.
+     */
+    public static final long MAX_DOWNLOAD_BYTES = 8L * 1024 * 1024;
+
+    /**
+     * Thrown when a download exceeds {@link #MAX_DOWNLOAD_BYTES}. It is not an IOException, so it is not retried.
+     */
+    public static class DownloadTooLargeException extends RuntimeException
+    {
+
+        private static final long serialVersionUID = 1L;
+
+        public DownloadTooLargeException(long limit)
+        {
+            super("Download exceeds " + limit + " bytes");
+        }
+
+    }
 
     private static Optional<URLConnection> connect(URL url, Proxy proxy, Consumer<URLConnection> preConnect, Consumer<Throwable> onException)
     {
@@ -79,9 +100,12 @@ public final class SimpleDownloader
         {
             if (shouldTransfer != null && !shouldTransfer.test(conn))
                 return Optional.empty();
-            try (FileChannel channel = FileChannel.open(local, StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING))
+            try (InputStream in = conn.getInputStream(); FileChannel channel = FileChannel.open(local, StandardOpenOption.WRITE, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING))
             {
-                channel.transferFrom(Channels.newChannel(digest == null ? conn.getInputStream() : new DigestInputStream(conn.getInputStream(), digest)), 0L, Long.MAX_VALUE);
+                InputStream source = digest == null ? in : new DigestInputStream(in, digest);
+                long transferred = channel.transferFrom(Channels.newChannel(source), 0L, MAX_DOWNLOAD_BYTES + 1);
+                if (transferred > MAX_DOWNLOAD_BYTES)
+                    throw new DownloadTooLargeException(MAX_DOWNLOAD_BYTES);
                 return Optional.of(local);
             }
         }

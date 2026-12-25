@@ -3,6 +3,7 @@ package lain.mods.skinport.init.forge;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.net.URL;
 import java.nio.file.Paths;
 import java.util.UUID;
 import org.apache.commons.io.FileUtils;
@@ -46,13 +47,21 @@ public class ForgeSkinPort
         ISkin DefaultSteve;
         ISkin DefaultAlex;
 
+        private static URL resource(String name) throws IOException
+        {
+            URL url = DefaultSkinProvider.class.getResource(name);
+            if (url == null)
+                throw new FileNotFoundException(name);
+            return url;
+        }
+
         DefaultSkinProvider()
         {
             try
             {
                 byte[] data;
-                ((SkinData) (DefaultSteve = new SkinData())).put(data = IOUtils.toByteArray(DefaultSkinProvider.class.getResource("/DefaultSteve.png")), SkinData.judgeSkinType(data));
-                ((SkinData) (DefaultAlex = new SkinData())).put(data = IOUtils.toByteArray(DefaultSkinProvider.class.getResource("/DefaultAlex.png")), SkinData.judgeSkinType(data));
+                ((SkinData) (DefaultSteve = new SkinData())).put(data = IOUtils.toByteArray(resource("/DefaultSteve.png")), SkinData.judgeSkinType(data));
+                ((SkinData) (DefaultAlex = new SkinData())).put(data = IOUtils.toByteArray(resource("/DefaultAlex.png")), SkinData.judgeSkinType(data));
             }
             catch (IOException e)
             {
@@ -122,18 +131,18 @@ public class ForgeSkinPort
             boolean useMojang = config.getBoolean("useMojang", "client", true, "");
             boolean useCrafatar = config.getBoolean("useCrafatar", "client", true, "");
             boolean useCustomServer = config.getBoolean("useCustomServer", "client", false, "");
-            String hostCustomServer = config.getString("hostCustomServer", "client", "http://example.com", "/skins/(uuid|username) and /capes/(uuid|username) will be queried for respective resources");
+            String hostCustomServer = config.getString("hostCustomServer", "client", "", "/skins/(uuid|username) and /capes/(uuid|username) will be queried for respective resources");
             boolean useCustomServer2 = config.getBoolean("useCustomServer2", "client", false, "");
-            String hostCustomServer2Skin = config.getString("hostCustomServer2Skin", "client", "http://example.com/skins/%auto%", "%name% will be replaced by username, %uuid% will be replaced by uuid, %auto% will be replaced by username or uuid accordingly");
-            String hostCustomServer2Cape = config.getString("hostCustomServer2Cape", "client", "http://example.com/capes/%auto%", "%name% will be replaced by username, %uuid% will be replaced by uuid, %auto% will be replaced by username or uuid accordingly");
+            String hostCustomServer2Skin = config.getString("hostCustomServer2Skin", "client", "", "%name% will be replaced by username, %uuid% will be replaced by uuid, %auto% will be replaced by username or uuid accordingly");
+            String hostCustomServer2Cape = config.getString("hostCustomServer2Cape", "client", "", "%name% will be replaced by username, %uuid% will be replaced by uuid, %auto% will be replaced by username or uuid accordingly");
             if (config.hasChanged())
                 config.save();
 
             SkinProviderAPI.SKIN.clearProviders();
             SkinProviderAPI.SKIN.registerProvider(new UserManagedSkinProvider(Paths.get(".", "cachedImages")).withFilter(LegacyConversion.createFilter()));
-            if (useCustomServer)
+            if (useCustomServer && !hostCustomServer.isEmpty())
                 SkinProviderAPI.SKIN.registerProvider(new CustomServerSkinProvider().setHost(hostCustomServer).withFilter(LegacyConversion.createFilter()));
-            if (useCustomServer2)
+            if (useCustomServer2 && !hostCustomServer2Skin.isEmpty())
                 SkinProviderAPI.SKIN.registerProvider(new CustomServerSkinProvider2().setHost(hostCustomServer2Skin).withFilter(LegacyConversion.createFilter()));
             if (useMojang)
                 SkinProviderAPI.SKIN.registerProvider(new MojangSkinProvider().withFilter(LegacyConversion.createFilter()));
@@ -143,9 +152,9 @@ public class ForgeSkinPort
 
             SkinProviderAPI.CAPE.clearProviders();
             SkinProviderAPI.CAPE.registerProvider(new UserManagedCapeProvider(Paths.get(".", "cachedImages")));
-            if (useCustomServer)
+            if (useCustomServer && !hostCustomServer.isEmpty())
                 SkinProviderAPI.CAPE.registerProvider(new CustomServerCapeProvider().setHost(hostCustomServer));
-            if (useCustomServer2)
+            if (useCustomServer2 && !hostCustomServer2Cape.isEmpty())
                 SkinProviderAPI.CAPE.registerProvider(new CustomServerCapeProvider2().setHost(hostCustomServer2Cape));
             if (useMojang)
                 SkinProviderAPI.CAPE.registerProvider(new MojangCapeProvider());

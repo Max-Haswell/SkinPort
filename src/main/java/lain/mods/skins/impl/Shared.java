@@ -57,7 +57,7 @@ public class Shared
         return new SupplierBlocker<T>()
         {
 
-            T result;
+            T result = defaultValue;
 
             @Override
             public boolean block() throws InterruptedException

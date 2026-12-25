@@ -276,9 +276,9 @@ public final class Retries
 
     public static <T> ThrowingAccept<T> retrying(ThrowingAccept<T> action, Predicate<Throwable> shouldRetry, Consumer<Integer> beforeRetry, int maxRetries)
     {
-        AtomicReference<Throwable> thrown = new AtomicReference<>();
-        AtomicInteger retries = new AtomicInteger();
         return t -> {
+            AtomicReference<Throwable> thrown = new AtomicReference<>();
+            AtomicInteger retries = new AtomicInteger();
             while (true)
             {
                 try
@@ -302,9 +302,9 @@ public final class Retries
 
     public static <T, R> ThrowingApply<T, R> retrying(ThrowingApply<T, R> action, Predicate<Throwable> shouldRetry, Consumer<Integer> beforeRetry, int maxRetries)
     {
-        AtomicReference<Throwable> thrown = new AtomicReference<>();
-        AtomicInteger retries = new AtomicInteger();
         return t -> {
+            AtomicReference<Throwable> thrown = new AtomicReference<>();
+            AtomicInteger retries = new AtomicInteger();
             while (true)
             {
                 try
@@ -327,9 +327,9 @@ public final class Retries
 
     public static <T> ThrowingGet<T> retrying(ThrowingGet<T> action, Predicate<Throwable> shouldRetry, Consumer<Integer> beforeRetry, int maxRetries)
     {
-        AtomicReference<Throwable> thrown = new AtomicReference<>();
-        AtomicInteger retries = new AtomicInteger();
         return () -> {
+            AtomicReference<Throwable> thrown = new AtomicReference<>();
+            AtomicInteger retries = new AtomicInteger();
             while (true)
             {
                 try
@@ -352,9 +352,9 @@ public final class Retries
 
     public static ThrowingRun retrying(ThrowingRun action, Predicate<Throwable> shouldRetry, Consumer<Integer> beforeRetry, int maxRetries)
     {
-        AtomicReference<Throwable> thrown = new AtomicReference<>();
-        AtomicInteger retries = new AtomicInteger();
         return () -> {
+            AtomicReference<Throwable> thrown = new AtomicReference<>();
+            AtomicInteger retries = new AtomicInteger();
             while (true)
             {
                 try
@@ -378,9 +378,9 @@ public final class Retries
 
     public static <T> ThrowingTest<T> retrying(ThrowingTest<T> action, Predicate<Throwable> shouldRetry, Consumer<Integer> beforeRetry, int maxRetries)
     {
-        AtomicReference<Throwable> thrown = new AtomicReference<>();
-        AtomicInteger retries = new AtomicInteger();
         return t -> {
+            AtomicReference<Throwable> thrown = new AtomicReference<>();
+            AtomicInteger retries = new AtomicInteger();
             while (true)
             {
                 try

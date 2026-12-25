@@ -9,6 +9,7 @@ import lain.mods.skins.api.interfaces.IPlayerProfile;
 import lain.mods.skins.api.interfaces.ISkin;
 import lain.mods.skins.api.interfaces.ISkinProvider;
 import lain.mods.skins.impl.Shared;
+import lain.mods.skins.impl.UrlSafety;
 import lain.mods.skins.impl.SkinData;
 
 public class CustomServerSkinProvider implements ISkinProvider
@@ -26,7 +27,7 @@ public class CustomServerSkinProvider implements ISkinProvider
         SharedPool.execute(() -> {
             if (Shared.isOfflinePlayer(profile.getPlayerID(), profile.getPlayerName()))
             {
-                Shared.downloadSkin(String.format("%s/skins/%s", _host, profile.getPlayerName()), Runnable::run).thenApply(Optional::get).thenAccept(data -> {
+                Shared.downloadSkin(String.format("%s/skins/%s", _host, UrlSafety.encode(profile.getPlayerName())), Runnable::run).thenApply(Optional::get).thenAccept(data -> {
                     if (SkinData.validateData(data))
                         skin.put(data, SkinData.judgeSkinType(data));
                 });
@@ -36,7 +37,7 @@ public class CustomServerSkinProvider implements ISkinProvider
                 Shared.downloadSkin(String.format("%s/skins/%s", _host, profile.getPlayerID()), Runnable::run).handle((r, t) -> {
                     if (r != null && r.isPresent())
                         return CompletableFuture.completedFuture(r);
-                    return Shared.downloadSkin(String.format("%s/skins/%s", _host, profile.getPlayerName()), Runnable::run);
+                    return Shared.downloadSkin(String.format("%s/skins/%s", _host, UrlSafety.encode(profile.getPlayerName())), Runnable::run);
                 }).thenCompose(Function.identity()).thenApply(Optional::get).thenAccept(data -> {
                     if (SkinData.validateData(data))
                         skin.put(data, SkinData.judgeSkinType(data));

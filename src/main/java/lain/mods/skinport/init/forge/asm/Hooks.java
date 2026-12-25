@@ -21,7 +21,7 @@ public class Hooks
 
     public static ResourceLocation getLocationCape(AbstractClientPlayer player, ResourceLocation result)
     {
-        ResourceLocation loc = ClientProxy.getLocationCape(player, result);
+        ResourceLocation loc = ClientProxy.getLocationCape(player);
         if (loc != null)
             return loc;
         return result;
@@ -29,7 +29,7 @@ public class Hooks
 
     public static ResourceLocation getLocationSkin(AbstractClientPlayer player, ResourceLocation result)
     {
-        ResourceLocation loc = ClientProxy.getLocationSkin(player, result);
+        ResourceLocation loc = ClientProxy.getLocationSkin(player);
         if (loc != null)
             return loc;
         return result;
@@ -47,7 +47,7 @@ public class Hooks
 
     public static ResourceLocation GuiPlayerTabOverlay_bindTexture(GameProfile profile, ResourceLocation result)
     {
-        ResourceLocation loc = ClientProxy.bindTexture(profile, result);
+        ResourceLocation loc = ClientProxy.bindTexture(profile);
         if (loc != null)
             return loc;
         return result;
@@ -55,12 +55,12 @@ public class Hooks
 
     public static boolean hasCape(AbstractClientPlayer player, boolean result)
     {
-        return ClientProxy.hasCape(player, result);
+        return ClientProxy.hasCape(player);
     }
 
     public static boolean hasSkin(AbstractClientPlayer player, boolean result)
     {
-        return ClientProxy.hasSkin(player, result);
+        return ClientProxy.hasSkin(player);
     }
 
     public static int ModelBiped_initHeight(ModelBiped model, int textureHeight)
@@ -86,7 +86,7 @@ public class Hooks
 
     public static ModelSkeletonHead TileEntitySkullRenderer_bindHumanoidHead(ResourceLocation location, ModelSkeletonHead result)
     {
-        ModelSkeletonHead model = ClientProxy.getHumanoidHead(location, result);
+        ModelSkeletonHead model = ClientProxy.getHumanoidHead(location);
         if (model != null)
             return model;
         return result;
@@ -94,7 +94,7 @@ public class Hooks
 
     public static ResourceLocation TileEntitySkullRenderer_bindTexture(GameProfile profile, ResourceLocation result)
     {
-        ResourceLocation loc = ClientProxy.bindTexture(profile, result);
+        ResourceLocation loc = ClientProxy.bindTexture(profile);
         if (loc != null)
             return loc;
         return result;
