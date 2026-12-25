@@ -1,17 +1,22 @@
 plugins {
     id 'java-library'
-    id 'com.gtnewhorizons.retrofuturagradle' version '2.0.7'
+    id 'com.gtnewhorizons.retrofuturagradle' version '2.0.10'
 }
 
 group = 'lain.mods.skinport'
 version = '1.7.10-v1'
-archivesBaseName = 'SkinPort'
 
-// The mod is compiled for Java 8, the only Java version Minecraft 1.7.10 / Forge run on.
+// The mod is compiled and run with Java 8, the only Java version Minecraft 1.7.10 / Forge run on.
+// Gradle itself runs on a newer JDK (see the build workflow).
 java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+    }
     withSourcesJar()
+}
+
+base {
+    archivesName = 'SkinPort'
 }
 
 minecraft {
