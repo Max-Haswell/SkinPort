@@ -51,6 +51,10 @@ public class ClientProxy extends CommonProxy
     private static final Map<ByteBuffer, CustomSkinTexture> textures = new WeakHashMap<>();
     private static final SkinPortModelHumanoidHead modelHumanoidHead = new SkinPortModelHumanoidHead();
 
+    // The skin cache of SkinProviderAPI expires 15 seconds after its last access, so touching it once a second keeps it warm.
+    private static final int PREFETCH_INTERVAL_TICKS = 20;
+    private static int _clientTicks;
+
     public static ResourceLocation bindTexture(GameProfile profile)
     {
         if (profile != null)
@@ -218,7 +222,7 @@ public class ClientProxy extends CommonProxy
     @SubscribeEvent
     public void handleClientTicks(TickEvent.ClientTickEvent event)
     {
-        if (event.phase == TickEvent.Phase.START)
+        if (event.phase == TickEvent.Phase.START && ++_clientTicks % PREFETCH_INTERVAL_TICKS == 0)
         {
             World world = Minecraft.getMinecraft().theWorld;
             if (world != null)
