@@ -179,7 +179,7 @@ public class PlayerProfile implements IPlayerProfile
         return profiles.getUnchecked(profile);
     }
 
-    private WeakReference<GameProfile> _profile;
+    private volatile WeakReference<GameProfile> _profile; // written by profile callbacks, read by the render thread
     private final Collection<Consumer<IPlayerProfile>> _listeners = new CopyOnWriteArrayList<>();
 
     private PlayerProfile(GameProfile profile)

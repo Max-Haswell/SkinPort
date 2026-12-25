@@ -57,15 +57,20 @@ public class SkinPortRenderPlayer extends RenderPlayer
         if (modelPlayer.bipedCloak.showModel)
             modelPlayer.bipedCloak.showModel = SkinCustomization.contains(flags, SkinCustomization.cape);
 
-        super.doRender(p_76986_1_, p_76986_2_, p_76986_4_, p_76986_6_, p_76986_8_, p_76986_9_);
-
-        modelPlayer.bipedHeadwear.showModel = smHeadwear;
-        modelPlayer.bipedLeftLegwear.showModel = smLeftLegwear;
-        modelPlayer.bipedRightLegwear.showModel = smRightLegwear;
-        modelPlayer.bipedLeftArmwear.showModel = smLeftArmwear;
-        modelPlayer.bipedRightArmwear.showModel = smRightArmwear;
-        modelPlayer.bipedBodyWear.showModel = smBodyWear;
-        modelPlayer.bipedCloak.showModel = smCloak;
+        try
+        {
+            super.doRender(p_76986_1_, p_76986_2_, p_76986_4_, p_76986_6_, p_76986_8_, p_76986_9_);
+        }
+        finally
+        {
+            modelPlayer.bipedHeadwear.showModel = smHeadwear;
+            modelPlayer.bipedLeftLegwear.showModel = smLeftLegwear;
+            modelPlayer.bipedRightLegwear.showModel = smRightLegwear;
+            modelPlayer.bipedLeftArmwear.showModel = smLeftArmwear;
+            modelPlayer.bipedRightArmwear.showModel = smRightArmwear;
+            modelPlayer.bipedBodyWear.showModel = smBodyWear;
+            modelPlayer.bipedCloak.showModel = smCloak;
+        }
     }
 
     private int getFlags(EntityPlayer player)
@@ -110,15 +115,20 @@ public class SkinPortRenderPlayer extends RenderPlayer
         if (modelPlayer.bipedCloak.showModel)
             modelPlayer.bipedCloak.showModel = SkinCustomization.contains(flags, SkinCustomization.cape);
 
-        super.renderEquippedItems(p_77029_1_, p_77029_2_);
-
-        modelPlayer.bipedHeadwear.showModel = smHeadwear;
-        modelPlayer.bipedLeftLegwear.showModel = smLeftLegwear;
-        modelPlayer.bipedRightLegwear.showModel = smRightLegwear;
-        modelPlayer.bipedLeftArmwear.showModel = smLeftArmwear;
-        modelPlayer.bipedRightArmwear.showModel = smRightArmwear;
-        modelPlayer.bipedBodyWear.showModel = smBodyWear;
-        modelPlayer.bipedCloak.showModel = smCloak;
+        try
+        {
+            super.renderEquippedItems(p_77029_1_, p_77029_2_);
+        }
+        finally
+        {
+            modelPlayer.bipedHeadwear.showModel = smHeadwear;
+            modelPlayer.bipedLeftLegwear.showModel = smLeftLegwear;
+            modelPlayer.bipedRightLegwear.showModel = smRightLegwear;
+            modelPlayer.bipedLeftArmwear.showModel = smLeftArmwear;
+            modelPlayer.bipedRightArmwear.showModel = smRightArmwear;
+            modelPlayer.bipedBodyWear.showModel = smBodyWear;
+            modelPlayer.bipedCloak.showModel = smCloak;
+        }
     }
 
     @Override
@@ -148,16 +158,25 @@ public class SkinPortRenderPlayer extends RenderPlayer
         if (modelPlayer.bipedCloak.showModel)
             modelPlayer.bipedCloak.showModel = SkinCustomization.contains(flags, SkinCustomization.cape);
 
+        boolean smRiding = modelPlayer.isRiding;
+        boolean smSneak = modelPlayer.isSneak;
         modelPlayer.isRiding = modelPlayer.isSneak = false;
-        super.renderFirstPersonArm(player);
-
-        modelPlayer.bipedHeadwear.showModel = smHeadwear;
-        modelPlayer.bipedLeftLegwear.showModel = smLeftLegwear;
-        modelPlayer.bipedRightLegwear.showModel = smRightLegwear;
-        modelPlayer.bipedLeftArmwear.showModel = smLeftArmwear;
-        modelPlayer.bipedRightArmwear.showModel = smRightArmwear;
-        modelPlayer.bipedBodyWear.showModel = smBodyWear;
-        modelPlayer.bipedCloak.showModel = smCloak;
+        try
+        {
+            super.renderFirstPersonArm(player);
+        }
+        finally
+        {
+            modelPlayer.isRiding = smRiding;
+            modelPlayer.isSneak = smSneak;
+            modelPlayer.bipedHeadwear.showModel = smHeadwear;
+            modelPlayer.bipedLeftLegwear.showModel = smLeftLegwear;
+            modelPlayer.bipedRightLegwear.showModel = smRightLegwear;
+            modelPlayer.bipedLeftArmwear.showModel = smLeftArmwear;
+            modelPlayer.bipedRightArmwear.showModel = smRightArmwear;
+            modelPlayer.bipedBodyWear.showModel = smBodyWear;
+            modelPlayer.bipedCloak.showModel = smCloak;
+        }
     }
 
 }

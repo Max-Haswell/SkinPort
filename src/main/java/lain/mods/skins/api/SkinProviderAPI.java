@@ -79,6 +79,22 @@ public class SkinProviderAPI
     public static final ISkinProviderService CAPE = create();
 
     /**
+     * Asks one provider for a skin. A provider that throws is treated as having no skin, so it cannot break the caller.
+     */
+    private static ISkin getSkinSafely(ISkinProvider provider, IPlayerProfile profile)
+    {
+        try
+        {
+            return provider.getSkin(profile);
+        }
+        catch (Throwable t)
+        {
+            System.err.println(String.format("SkinPort: skin provider %s failed: %s", provider.getClass().getName(), t));
+            return null;
+        }
+    }
+
+    /**
      * @return an empty ISkinProviderService with default implementation. <br>
      *         a SkinBundle will be created with all available ISkin objects for that IPlayerProfile. <br>
      *         if the profile got updated during the lifetime of a SkinBundle, new ISkin objects will be gathered and a thread will be used to monitor those objects to wait their isDataReady for up to 10 seconds before updating the SkinBundle.
@@ -118,7 +134,7 @@ public class SkinProviderAPI
                     key.setUpdateListener(profileChangeListener);
 
                     return new SkinBundle().set(providers.stream().map(provider -> {
-                        return provider.getSkin(key);
+                        return getSkinSafely(provider, key);
                     }).filter(skin -> {
                         return skin != null;
                     }).collect(Collectors.toCollection(ArrayList::new)));
@@ -129,7 +145,7 @@ public class SkinProviderAPI
                 {
                     // Gather new ISkin objects.
                     Collection<ISkin> skins = providers.stream().map(provider -> {
-                        return provider.getSkin(key);
+                        return getSkinSafely(provider, key);
                     }).filter(skin -> {
                         return skin != null;
                     }).collect(Collectors.toCollection(ArrayList::new));
