@@ -191,6 +191,7 @@ public class SkinProviderAPI
                             }
                             catch (InterruptedException e)
                             {
+                                Thread.currentThread().interrupt(); // keep the interrupt status for the caller
                             }
                             finally
                             {

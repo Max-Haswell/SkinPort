@@ -184,8 +184,9 @@ public final class SimpleDownloader
             Thread.sleep(millis);
             return true;
         }
-        catch (Throwable e)
+        catch (InterruptedException e)
         {
+            Thread.currentThread().interrupt(); // keep the interrupt status for the caller
             if (onException != null)
                 onException.accept(e);
             return false;

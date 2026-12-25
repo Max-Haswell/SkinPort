@@ -1,6 +1,5 @@
 package lain.mods.skins.impl;
 
-import java.lang.ref.WeakReference;
 import java.util.Collection;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -179,61 +178,47 @@ public class PlayerProfile implements IPlayerProfile
         return profiles.getUnchecked(profile);
     }
 
-    private volatile WeakReference<GameProfile> _profile; // written by profile callbacks, read by the render thread
+    private volatile GameProfile _profile; // written by profile callbacks, read by the render thread; strong, so filled profiles are not lost to GC
     private final Collection<Consumer<IPlayerProfile>> _listeners = new CopyOnWriteArrayList<>();
 
     private PlayerProfile(GameProfile profile)
     {
         if (profile == null)
             throw new IllegalArgumentException("profile must not be null");
-        _profile = new WeakReference<GameProfile>(profile);
+        _profile = profile;
     }
 
     @Override
     public boolean equals(Object o)
     {
-        GameProfile p;
-        if ((p = _profile.get()) == null) // gc
-            return false;
+        GameProfile p = _profile;
         if (o instanceof PlayerProfile)
-            return p.equals(((PlayerProfile) o)._profile.get());
+            return p.equals(((PlayerProfile) o)._profile);
         return false;
     }
 
     @Override
     public GameProfile getOriginal()
     {
-        GameProfile p;
-        if ((p = _profile.get()) == null) // gc
-            return Shared.DUMMY;
-        return p;
+        return _profile;
     }
 
     @Override
     public UUID getPlayerID()
     {
-        GameProfile p;
-        if ((p = _profile.get()) == null) // gc
-            return Shared.DUMMY.getId();
-        return p.getId();
+        return _profile.getId();
     }
 
     @Override
     public String getPlayerName()
     {
-        GameProfile p;
-        if ((p = _profile.get()) == null) // gc
-            return Shared.DUMMY.getName();
-        return p.getName();
+        return _profile.getName();
     }
 
     @Override
     public int hashCode()
     {
-        GameProfile p;
-        if ((p = _profile.get()) == null) // gc
-            return 0;
-        return p.hashCode();
+        return _profile.hashCode();
     }
 
     private synchronized void set(GameProfile profile)
@@ -242,7 +227,7 @@ public class PlayerProfile implements IPlayerProfile
             return;
         if (profile == null)
             throw new IllegalArgumentException("profile must not be null");
-        _profile = new WeakReference<GameProfile>(profile);
+        _profile = profile;
 
         for (Consumer<IPlayerProfile> l : _listeners)
             l.accept(this);

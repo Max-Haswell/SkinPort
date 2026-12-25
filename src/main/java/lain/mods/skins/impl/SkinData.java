@@ -113,8 +113,8 @@ public class SkinData implements ISkin
         };
     }
 
-    private ByteBuffer data;
-    private String type;
+    private volatile ByteBuffer data; // written by the download thread, read by the render thread
+    private volatile String type;
     private final Collection<Consumer<ISkin>> listeners = new CopyOnWriteArrayList<>();
     private final Collection<Function<ByteBuffer, ByteBuffer>> filters = new CopyOnWriteArrayList<>();
 

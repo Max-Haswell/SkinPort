@@ -36,6 +36,7 @@ import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.texture.ITextureObject;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
+import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.client.renderer.tileentity.TileEntitySkullRenderer;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
@@ -132,13 +133,9 @@ public class ClientProxy extends CommonProxy
 
     public static String getSkinType(AbstractClientPlayer player)
     {
-        ResourceLocation location = getLocationSkin(player);
-        if (location != null)
-        {
-            ISkin skin = SkinProviderAPI.SKIN.getSkin(PlayerProfile.wrapGameProfile(player.getGameProfile()));
-            if (skin != null && skin.isDataReady())
-                return skin.getSkinType();
-        }
+        ISkin skin = SkinProviderAPI.SKIN.getSkin(PlayerProfile.wrapGameProfile(player.getGameProfile()));
+        if (skin != null && skin.isDataReady())
+            return skin.getSkinType();
         return "default";
     }
 
@@ -233,7 +230,8 @@ public class ClientProxy extends CommonProxy
                     SkinProviderAPI.SKIN.getSkin(PlayerProfile.wrapGameProfile(player.getGameProfile()));
                     SkinProviderAPI.CAPE.getSkin(PlayerProfile.wrapGameProfile(player.getGameProfile()));
                 }
-                if (TileEntityRendererDispatcher.instance.getSpecialRendererByClass(TileEntitySkull.class).getClass() != TileEntitySkullRenderer.class) // Aggressively restore vanilla TileEntitySkullRenderer
+                TileEntitySpecialRenderer skullRenderer = TileEntityRendererDispatcher.instance.getSpecialRendererByClass(TileEntitySkull.class);
+                if (skullRenderer == null || skullRenderer.getClass() != TileEntitySkullRenderer.class) // Aggressively restore vanilla TileEntitySkullRenderer
                     ClientRegistry.bindTileEntitySpecialRenderer(TileEntitySkull.class, new TileEntitySkullRenderer());
             }
         }
