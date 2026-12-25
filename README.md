@@ -18,6 +18,15 @@ bash ./gradlew build
 
 Необязательная совместимость: если положить jar-файлы MorePlayerModels/CustomPlayerModels (`noppes.mpm`) и RenderPlayerAPI (`api.player.model`) в папку `libs/`, они подключатся при компиляции классов совместимости. Без них эти классы пропускаются, а мод использует стандартный рендерер.
 
+## Запуск
+
+Клиент и сервер работают на Java 27. Для этого нужны моды:
+
+- [UniMixins](https://github.com/Max-Haswell/UniMixins) (модуль Mixin и GTNHMixins, либо комбинированный `-all` jar);
+- [LWJGL3ify](https://github.com/Max-Haswell/LWJGL3ify) (даёт LWJGL3 и запуск на современной Java; для сервера нужен `java9args.txt`).
+
+Рекомендуется также Hodgepodge. Сам мод SkinPort не использует рефлексию и `sun.*`-API, поэтому дополнительных настроек JVM для него нет.
+
 ## Релиз
 
 Релизы собирает GitHub Actions (`.github/workflows/release.yml`). Чтобы опубликовать версию, создайте и отправьте тег вида `v<номер>`:
