@@ -9,6 +9,15 @@ buildscript {
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:1.2.0.777'
     }
+    configurations.classpath {
+        resolutionStrategy {
+            // Srg2Source 3.2-SNAPSHOT asks for an Eclipse JDT build that is no longer published anywhere.
+            // Maven Central has the 3.10.0 release of the same artifact, so use that instead.
+            dependencySubstitution {
+                substitute module('org.eclipse.jdt:org.eclipse.jdt.core:3.10.0.v20131029-1755') with module('org.eclipse.jdt:org.eclipse.jdt.core:3.10.0')
+            }
+        }
+    }
 }
 
 apply plugin: 'forge'
