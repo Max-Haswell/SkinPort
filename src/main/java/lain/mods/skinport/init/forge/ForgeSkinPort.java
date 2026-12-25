@@ -44,19 +44,16 @@ public class ForgeSkinPort
     private static class DefaultSkinProvider implements ISkinProvider
     {
 
+        // Decoded on first use, so the two PNGs are not read during startup.
+        private boolean _loaded;
         ISkin DefaultSteve;
         ISkin DefaultAlex;
 
-        private static URL resource(String name) throws IOException
+        private synchronized void ensureLoaded()
         {
-            URL url = DefaultSkinProvider.class.getResource(name);
-            if (url == null)
-                throw new FileNotFoundException(name);
-            return url;
-        }
-
-        DefaultSkinProvider()
-        {
+            if (_loaded)
+                return;
+            _loaded = true;
             try
             {
                 byte[] data;
@@ -70,9 +67,18 @@ public class ForgeSkinPort
             }
         }
 
+        private static URL resource(String name) throws IOException
+        {
+            URL url = DefaultSkinProvider.class.getResource(name);
+            if (url == null)
+                throw new FileNotFoundException(name);
+            return url;
+        }
+
         @Override
         public ISkin getSkin(IPlayerProfile profile)
         {
+            ensureLoaded();
             UUID uuid;
             if ((uuid = profile.getPlayerID()) != null && (uuid.hashCode() & 0x1) == 1)
                 return DefaultAlex;
@@ -123,6 +129,7 @@ public class ForgeSkinPort
     @Mod.EventHandler
     public void init(FMLPreInitializationEvent event)
     {
+        long started = System.nanoTime();
         if (event.getSide().isClient())
         {
             loadOptions();
@@ -169,6 +176,9 @@ public class ForgeSkinPort
 
         MinecraftForge.EVENT_BUS.register(proxy);
         FMLCommonHandler.instance().bus().register(proxy);
+
+        if (Boolean.getBoolean("skinport.timing"))
+            System.out.println(String.format("[SkinPort] preInit finished in %d ms", (System.nanoTime() - started) / 1000000L));
     }
 
 }

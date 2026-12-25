@@ -27,6 +27,7 @@ public class Setup implements IFMLCallHook
     @Override
     public Void call() throws Exception
     {
+        long started = System.nanoTime();
         try
         {
             PackageMap = HashBiMap.create();
@@ -100,6 +101,8 @@ public class Setup implements IFMLCallHook
             ClassMap = ImmutableBiMap.copyOf(ClassMap);
             FieldMap = ImmutableBiMap.copyOf(FieldMap);
             MethodMap = ImmutableBiMap.copyOf(MethodMap);
+            if (Boolean.getBoolean("skinport.timing"))
+                System.out.println(String.format("[SkinPort] mapping data loaded in %d ms", (System.nanoTime() - started) / 1000000L));
         }
         catch (Exception e)
         {
