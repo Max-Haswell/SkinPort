@@ -102,6 +102,8 @@ public class MojangService
             return null;
         }
 
+        private static final int MAX_RESPONSE_CHARS = 1024 * 1024;
+
         private void readLines(InputStream in, StringBuilder buf) throws IOException
         {
             BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
@@ -112,6 +114,8 @@ public class MojangService
                 if (buf.length() > 0)
                     buf.append(newLine);
                 buf.append(line);
+                if (buf.length() > MAX_RESPONSE_CHARS)
+                    throw new IOException("profile response too large");
             }
         }
 
