@@ -31,7 +31,9 @@ jobs:
           java-version: '21'
 
       - name: Tell Gradle where JDK 8 is
-        run: echo "org.gradle.java.installations.paths=$JAVA_HOME_8_X64" >> "$HOME/.gradle/gradle.properties"
+        run: |
+          mkdir -p "$HOME/.gradle"
+          echo "org.gradle.java.installations.paths=$JAVA_HOME_8_X64" >> "$HOME/.gradle/gradle.properties"
 
       - name: Build
         env:
@@ -43,6 +45,7 @@ jobs:
       - name: Report build error
         if: failure()
         run: |
+          [ -f build.log ] || { echo "::error title=Build did not start::No build.log was produced"; exit 0; }
           # Put the Gradle failure summary into an annotation so it can be read without the full log.
           ERR=$(grep -A 15 -m 1 "What went wrong" build.log || tail -n 40 build.log)
           ERR=$(printf '%s' "$ERR" | tr -d '\r' | sed -e 's/%/%25/g' -e 's/$/%0A/' | tr -d '\n' | cut -c1-8000)
