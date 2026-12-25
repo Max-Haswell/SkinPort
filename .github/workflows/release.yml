@@ -24,7 +24,7 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          sh ./gradlew build --no-daemon 2>&1 | tee build.log
+          bash ./gradlew build --no-daemon 2>&1 | tee build.log
 
       - name: Report build error
         if: failure()
