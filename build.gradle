@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'lain.mods.skinport'
-version = '1.7.10-v5'
+version = '1.7.10-v6'
 
 // The mod is compiled and run with Java 8, the only Java version Minecraft 1.7.10 / Forge run on.
 // Gradle itself runs on a newer JDK (see the build workflow).
@@ -65,6 +65,12 @@ processResources {
         def info = file("$destinationDir/mcmod.info").text
         if (!info.contains("\"version\": \"${project.version}\"")) {
             throw new GradleException("mcmod.info version does not match project.version (${project.version})")
+        }
+
+        // @Mod(version = ...) must match too, otherwise Forge logs a missing-version warning.
+        def mainSrc = file('src/main/java/lain/mods/skinport/init/forge/ForgeSkinPort.java').text
+        if (!mainSrc.contains("version = \"${project.version}\"")) {
+            throw new GradleException("@Mod version in ForgeSkinPort does not match project.version (${project.version})")
         }
     }
 }
