@@ -31,8 +31,9 @@ public class PacketPut0 extends NetworkPacket
     public void handlePacketServer(EntityPlayerMP player)
     {
         UUID uuid = player.getUniqueID();
-        SkinCustomization.Flags.put(Side.SERVER, uuid, value);
-        ForgeSkinPort.network.sendToAll(new PacketPut1(uuid, value));
+        int flags = value & SkinCustomization.getDefaultFlags(); // only the known part bits are valid
+        SkinCustomization.Flags.put(Side.SERVER, uuid, flags);
+        ForgeSkinPort.network.sendToAll(new PacketPut1(uuid, flags));
     }
 
     @Override

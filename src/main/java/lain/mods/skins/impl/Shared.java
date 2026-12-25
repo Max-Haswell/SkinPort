@@ -40,7 +40,7 @@ public class Shared
 
     public static final GameProfile DUMMY = new GameProfile(UUID.fromString("ae9460f5-bf72-468e-89b6-4eead59001ad"), "");
 
-    private static final Cache<UUID, Boolean> offlines = CacheBuilder.newBuilder().weakKeys().build();
+    private static final Cache<UUID, Boolean> offlines = CacheBuilder.newBuilder().maximumSize(10000).build(); // weakKeys() compares by identity, so it never hit for equal UUIDs
 
     /**
      * Call a possibly blocking task in a ManagedBlocker to allow current Thread adjust if it is a ForkJoinWorkerThread.

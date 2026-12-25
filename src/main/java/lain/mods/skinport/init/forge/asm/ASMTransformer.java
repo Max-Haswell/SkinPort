@@ -316,6 +316,8 @@ public class ASMTransformer implements IClassTransformer
         class method001 extends MethodVisitor
         {
 
+            private boolean superCalled = false;
+
             public method001(MethodVisitor mv)
             {
                 super(Opcodes.ASM5, mv);
@@ -324,8 +326,11 @@ public class ASMTransformer implements IClassTransformer
             @Override
             public void visitMethodInsn(int opcode, String owner, String name, String desc, boolean itf)
             {
-                if (opcode == Opcodes.INVOKESPECIAL && "<init>".equals(name))
+                // Only hook the first constructor call (the super(...) call). Every other <init> inside
+                // the constructor (new ModelRenderer(...), etc.) must not trigger the hook.
+                if (!superCalled && opcode == Opcodes.INVOKESPECIAL && "<init>".equals(name))
                 {
+                    superCalled = true;
                     super.visitMethodInsn(opcode, owner, name, desc, itf);
 
                     this.visitVarInsn(Opcodes.ALOAD, 0);
