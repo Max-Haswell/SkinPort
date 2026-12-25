@@ -4,7 +4,7 @@ import java.util.Map;
 import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 
 @IFMLLoadingPlugin.Name("skinport")
-@IFMLLoadingPlugin.MCVersion("")
+@IFMLLoadingPlugin.MCVersion("1.7.10")
 @IFMLLoadingPlugin.TransformerExclusions("lain.mods.skinport.init.forge.asm.")
 public class Plugin implements IFMLLoadingPlugin
 {
