@@ -23,12 +23,12 @@ jobs:
           distribution: zulu
           java-version: '8'
 
-      # Gradle 9 needs a newer JDK to run; the mod itself still builds with JDK 8.
-      - name: Set up JDK 21 for Gradle
+      # Gradle runs on JDK 25 because the RetroFuturaGradle plugin is compiled for Java 25; the mod still builds with JDK 8.
+      - name: Set up JDK 25 for Gradle
         uses: actions/setup-java@v5
         with:
           distribution: zulu
-          java-version: '21'
+          java-version: '25'
 
       - name: Tell Gradle where JDK 8 is
         run: |
