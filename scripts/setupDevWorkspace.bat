@@ -1,3 +1,3 @@
 @echo off
 cd ..
-start gradlew setupDevWorkspace
+start gradlew setupDecompWorkspace

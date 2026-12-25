@@ -6,13 +6,17 @@
 
 ## Сборка
 
-Нужна JDK 8 и доступ к `files.minecraftforge.net` и `oss.sonatype.org`.
+Мод собирается под Java 8 — той же версией, на которой работают Minecraft 1.7.10 и Forge. Сборщик: Gradle 8.8 с RetroFuturaGradle 2.0.2 (`build.gradle`).
 
 ```sh
-sh ./gradlew build
+bash ./gradlew build
 ```
 
+Нужна JDK 8, при необходимости задайте `JAVA_HOME`. Для рабочей среды разработки (декомпилированный Minecraft и Forge): `bash ./gradlew setupDecompWorkspace`. Для запуска клиента и сервера в IDE: `runClient` и `runServer`.
+
 Готовый jar появится в `build/libs/`. Для Windows есть `scripts/build.bat`.
+
+> **Java для игры:** Minecraft 1.7.10 и Forge не запускаются на Java 9 и новее (Forge использует `URLClassLoader` системного загрузчика, который в новых версиях Java не доступен). Поэтому и клиент, и сервер нужно запускать на Java 8.
 
 ## Релиз
 

@@ -1,0 +1,17 @@
+rootProject.name = 'SkinPort'
+
+pluginManagement {
+    repositories {
+        maven {
+            // RetroFuturaGradle
+            name = 'GTNH Maven'
+            url = 'https://nexus.gtnewhorizons.com/repository/public/'
+            mavenContent {
+                includeGroupByRegex 'com\\.gtnewhorizons\\..+'
+                includeGroup 'com.gtnewhorizons'
+            }
+        }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}

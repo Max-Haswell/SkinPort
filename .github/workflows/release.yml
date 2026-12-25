@@ -22,9 +22,11 @@ jobs:
           java-version: '8'
 
       - name: Build
+        env:
+          GRADLE_OPTS: -Xmx3G
         run: |
           set -o pipefail
-          bash ./gradlew build --no-daemon 2>&1 | tee build.log
+          bash ./gradlew build --no-daemon --stacktrace 2>&1 | tee build.log
 
       - name: Report build error
         if: failure()
@@ -37,7 +39,7 @@ jobs:
       - name: Locate built jar
         id: jar
         run: |
-          JAR=$(ls build/libs/*.jar | grep -v -- '-sources\.jar$' | grep -v -- '-dev\.jar$' | head -n 1)
+          JAR=$(ls build/libs/*.jar | grep -v -- '-sources\.jar$' | grep -v -- '-javadoc\.jar$' | grep -v -- '-dev\.jar$' | head -n 1)
           echo "path=$JAR" >> "$GITHUB_OUTPUT"
           echo "Built: $JAR"
 
