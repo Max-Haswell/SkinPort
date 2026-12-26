@@ -32,7 +32,7 @@ public class SkinPortModelPlayer_RPA extends ModelPlayer
 
             bipedRightArm = new ModelRenderer(this, 40, 16);
             bipedRightArm.addBox(-2.0F, -2.0F, -2.0F, 3, 12, 4, z);
-            bipedRightArm.setRotationPoint(-5.0F, 2.5F, 0.0F);
+            bipedRightArm.setRotationPoint(-4.0F, 2.5F, 0.0F);
 
             bipedLeftArmwear = new ModelRenderer(this, 48, 48);
             bipedLeftArmwear.addBox(-1.0F, -2.0F, -2.0F, 3, 12, 4, z + 0.25F);
@@ -72,15 +72,6 @@ public class SkinPortModelPlayer_RPA extends ModelPlayer
         bipedBodyWear = new ModelRenderer(this, 16, 32);
         bipedBodyWear.addBox(-4.0F, 0.0F, -2.0F, 8, 12, 4, z + 0.25F);
         bipedBody.addChild(bipedBodyWear);
-    }
-
-    @Override
-    public void render(Entity p_render_1_, float p_render_2_, float p_render_3_, float p_render_4_, float p_render_5_, float p_render_6_, float p_render_7_)
-    {
-        super.render(p_render_1_, p_render_2_, p_render_3_, p_render_4_, p_render_5_, p_render_6_, p_render_7_);
-
-        if (smallArms)
-            bipedRightArm.rotationPointX += 1.0F;
     }
 
 }
