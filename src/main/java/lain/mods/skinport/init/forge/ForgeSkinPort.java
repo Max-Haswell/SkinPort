@@ -37,7 +37,7 @@ import lain.mods.skins.providers.UserManagedSkinProvider;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.config.Configuration;
 
-@Mod(modid = "skinport", version = "v9", useMetadata = true)
+@Mod(modid = "skinport", version = "v10", useMetadata = true)
 public class ForgeSkinPort
 {
 
