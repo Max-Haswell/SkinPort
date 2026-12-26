@@ -7,13 +7,23 @@ import java.util.concurrent.TimeUnit;
 
 public final class SharedPool {
 
-    private static final ExecutorService thePool = new ThreadPoolExecutor(
-            2,
-            Math.min(Runtime.getRuntime().availableProcessors() * 4, Short.MAX_VALUE),
-            60L,
-            TimeUnit.SECONDS,
-            new LinkedBlockingQueue<>(),
-            SharedPool::newWorker);
+    // Downloads block for up to their read timeout, so the pool needs enough threads to run them in parallel.
+    // With an unbounded queue a ThreadPoolExecutor never grows past its core size, so core and max are set equal.
+    private static final int POOL_SIZE = Math.min(Math.max(4, Runtime.getRuntime().availableProcessors() * 4), 64);
+
+    private static final ExecutorService thePool = createPool();
+
+    private static ThreadPoolExecutor createPool() {
+        ThreadPoolExecutor pool = new ThreadPoolExecutor(
+                POOL_SIZE,
+                POOL_SIZE,
+                60L,
+                TimeUnit.SECONDS,
+                new LinkedBlockingQueue<>(),
+                SharedPool::newWorker);
+        pool.allowCoreThreadTimeOut(true); // idle threads are released after 60 seconds
+        return pool;
+    }
 
     private SharedPool() {
         throw new Error("NoInstance");
