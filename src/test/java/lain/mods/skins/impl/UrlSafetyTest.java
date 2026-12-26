@@ -21,6 +21,17 @@ public class UrlSafetyTest
     }
 
     @Test
+    public void acceptsOnlyMojangTextureHttps()
+    {
+        assertTrue(UrlSafety.isMojangTextureUrl("https://textures.minecraft.net/texture/abc"));
+        assertFalse(UrlSafety.isMojangTextureUrl("http://textures.minecraft.net/texture/abc"));
+        assertFalse(UrlSafety.isMojangTextureUrl("https://evil.example/texture/abc"));
+        assertFalse(UrlSafety.isMojangTextureUrl("https://textures.minecraft.net.evil.example/x"));
+        assertFalse(UrlSafety.isMojangTextureUrl("file:///etc/passwd"));
+        assertFalse(UrlSafety.isMojangTextureUrl(null));
+    }
+
+    @Test
     public void encodesPathSegments()
     {
         assertEquals("a%20b%2Fc", UrlSafety.encode("a b/c"));

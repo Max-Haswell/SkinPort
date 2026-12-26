@@ -11,6 +11,7 @@ import lain.mods.skins.api.interfaces.IPlayerProfile;
 import lain.mods.skins.api.interfaces.ISkin;
 import lain.mods.skins.api.interfaces.ISkinProvider;
 import lain.mods.skins.impl.Shared;
+import lain.mods.skins.impl.UrlSafety;
 import lain.mods.skins.impl.SkinData;
 import lain.mods.skins.impl.forge.MinecraftUtils;
 
@@ -32,6 +33,8 @@ public class MojangSkinProvider implements ISkinProvider
                 if (textures != null && textures.containsKey(MinecraftProfileTexture.Type.SKIN))
                 {
                     MinecraftProfileTexture tex = textures.get(MinecraftProfileTexture.Type.SKIN);
+                    if (!UrlSafety.isMojangTextureUrl(tex.getUrl())) // only download from Mojang's texture host
+                        return;
                     Shared.downloadSkin(tex.getUrl(), Runnable::run).thenApply(Optional::get).thenAccept(data -> {
                         if (SkinData.validateData(data))
                             skin.put(data, SkinData.judgeSkinType(data));

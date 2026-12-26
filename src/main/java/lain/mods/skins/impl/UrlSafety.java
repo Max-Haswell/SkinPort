@@ -1,6 +1,7 @@
 package lain.mods.skins.impl;
 
 import java.io.UnsupportedEncodingException;
+import java.net.URI;
 import java.net.URLEncoder;
 import java.util.regex.Pattern;
 
@@ -18,6 +19,24 @@ public final class UrlSafety
     public static boolean isPlayerName(String name)
     {
         return name != null && PLAYER_NAME.matcher(name).matches();
+    }
+
+    /**
+     * @return true if the URL is an https link to Mojang's texture host. Texture URLs come from the session server response; they are only downloaded from that host.
+     */
+    public static boolean isMojangTextureUrl(String url)
+    {
+        if (url == null)
+            return false;
+        try
+        {
+            URI uri = new URI(url);
+            return "https".equalsIgnoreCase(uri.getScheme()) && "textures.minecraft.net".equalsIgnoreCase(uri.getHost());
+        }
+        catch (Exception e)
+        {
+            return false;
+        }
     }
 
     /**
