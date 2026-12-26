@@ -4,7 +4,7 @@
     "modid": "skinport",
     "name": "SkinPort",
     "description": "This mod adds rendering support for the new skin format introduced in minecraft 1.8\nOriginal author: zlainsama - https://github.com/zlainsama/skinport",
-    "version": "v8",
+    "version": "v9",
     "mcversion": "1.7.10",
     "url": "https://github.com/Max-Haswell/SkinPort",
     "updateUrl": "",
