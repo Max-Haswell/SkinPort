@@ -34,16 +34,27 @@ public class PacketGet1 extends NetworkPacket
         Integer flags = SkinCustomization.Flags.get(Side.SERVER, uuid);
         if (flags == null)
         {
-            SkinCustomization.Flags.put(Side.SERVER, uuid, flags = SkinCustomization.getDefaultFlags());
-            for (Object obj : MinecraftServer.getServer().getConfigurationManager().playerEntityList)
+            flags = SkinCustomization.getDefaultFlags();
+            // Only store flags for players who are actually online. Storing them for any UUID a client asks about would let a client grow the map without limit.
+            EntityPlayerMP online = findOnlinePlayer(uuid);
+            if (online != null)
             {
-                EntityPlayerMP otherplayer = (EntityPlayerMP) obj;
-                if (!otherplayer.getUniqueID().equals(uuid))
-                    continue;
-                ForgeSkinPort.network.sendTo(new PacketGet0(), otherplayer);
+                SkinCustomization.Flags.put(Side.SERVER, uuid, flags);
+                ForgeSkinPort.network.sendTo(new PacketGet0(), online);
             }
         }
         ForgeSkinPort.network.sendTo(new PacketPut1(uuid, flags), player);
+    }
+
+    private static EntityPlayerMP findOnlinePlayer(UUID uuid)
+    {
+        for (Object obj : MinecraftServer.getServer().getConfigurationManager().playerEntityList)
+        {
+            EntityPlayerMP otherplayer = (EntityPlayerMP) obj;
+            if (otherplayer.getUniqueID().equals(uuid))
+                return otherplayer;
+        }
+        return null;
     }
 
     @Override
