@@ -10,7 +10,7 @@
     "updateUrl": "",
     "authorList": ["Max_Haswell"],
     "credits": "",
-    "logoFile": "/skinport_logo.png",
+    "logoFile": "skinport_logo.png",
     "screenshots": [],
     "parent": "",
     "requiredMods": ["Forge"],
